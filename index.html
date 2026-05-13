@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quiz App</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-100">
+<div id="root"></div>
+
+<script type="text/babel">
+
+const questions = [{"question": "ما هو العامل الذي يقيس مقدار الذاكرة التي تستهلكها الخوارزمية أثناء التشغيل؟", "options": ["سهولة الفهم والتنفيذ", "وقت التنفيذ", "التخصصية", "مساحة الذاكرة"], "answer": 3}, {"question": "أي من القيم التالية تعتبر مثالاً على الثوابت في المسائل الفيزيائية؟", "options": ["المساحة", "اسم المستخدم", "تسارع الجاذبية", "العداد"], "answer": 2}, {"question": "ماذا يحدث لقيمة المتغير القديمة عند إسناد قيمة جديدة له؟", "options": ["يتم إهمال القيمة القديمة وتخزين الجديدة", "يتم تخزين القيمتين", "يتم دمج القيمتين", "تنتقل القيمة القديمة تلقائياً"], "answer": 0}, {"question": "ما نوع البيانات المناسب للقيم المنطقية؟", "options": ["منطقي", "نصي", "عشري", "صحيح"], "answer": 0}, {"question": "ما الرمز البرمجي المستخدم لعملية الضرب؟", "options": ["×", "Mod", "*", "X"], "answer": 2}, {"question": "أي رمز يستخدم للمقارنة بين قيمتين متساويتين؟", "options": ["==", ">=", "!=", "="], "answer": 0}, {"question": "ما نتيجة العملية: Z = 5 + 2 * 10 ؟", "options": ["17", "25", "520", "70"], "answer": 1}, {"question": "أي من الأمثلة التالية يمثل بيانات نصية؟", "options": ["\"123\"", "100", "True", "-6"], "answer": 0}, {"question": "كيف يتم استدعاء قيمة المتغير؟", "options": ["عن طريق تغيير نوع البيانات", "عن طريق إعادة تعريفه", "عن طريق كتابة اسم المتغير", "عن طريق مسح الذاكرة"], "answer": 2}, {"question": "ما الوصف الصحيح للمتغيرات؟", "options": ["بيانات تتغير أثناء التنفيذ", "أسماء محجوزة", "بيانات ثابتة", "عمليات حسابية"], "answer": 0}, {"question": "ما وظيفة الرمز / ؟", "options": ["جمع", "طرح", "قسمة", "باقي قسمة"], "answer": 2}, {"question": "ما الرمز البرمجي الذي يمثل أصغر من أو يساوي؟", "options": ["<", "<=", "<>", "=<"], "answer": 1}, {"question": "أي عنصر يحدد نوع القيمة المسموح بها؟", "options": ["نوع البيانات", "المساحة", "الاسم", "القيمة"], "answer": 0}, {"question": "ما نوع البيانات المناسب لتخزين عدد الطلاب؟", "options": ["صحيح", "منطقي", "عشري", "نصي"], "answer": 0}, {"question": "ما أهمية سهولة الفهم والتنفيذ في الخوارزميات؟", "options": ["سهولة كتابتها وفهمها", "تحديد سرعة المعالج", "تحويل الثوابت", "تقليل الذاكرة تلقائياً"], "answer": 0}, {"question": "ما نتيجة العملية: 17 Mod 5 ؟", "options": ["2", "3", "5", "17"], "answer": 0}, {"question": "إذا كانت X = 4 فما قيمة Y = X * 3 + 2 ؟", "options": ["10", "12", "14", "18"], "answer": 2}, {"question": "أي جملة تستخدم لإدخال البيانات من المستخدم؟", "options": ["print", "input", "if", "while"], "answer": 1}, {"question": "ما نوع البيانات الذي يقبل الكسور؟", "options": ["صحيح", "منطقي", "عشري", "نصي"], "answer": 2}, {"question": "ما وظيفة عملية Mod ؟", "options": ["الجمع", "القسمة", "إيجاد باقي القسمة", "الطرح"], "answer": 2}];
+
+function QuizApp() {
+  const [started, setStarted] = React.useState(false);
+  const [name, setName] = React.useState("");
+  const [section, setSection] = React.useState("");
+  const [current, setCurrent] = React.useState(0);
+  const [score, setScore] = React.useState(0);
+  const [finished, setFinished] = React.useState(false);
+
+  const handleAnswer = (index) => {
+    if (index === questions[current].answer) {
+      setScore(prev => prev + 10);
+    }
+
+    if (current + 1 < questions.length) {
+      setCurrent(current + 1);
+    } else {
+      setFinished(true);
+    }
+  };
+
+  if (!started) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="bg-white p-8 rounded-2xl shadow w-full max-w-md text-right">
+          <h1 className="text-2xl font-bold mb-4 text-center">منصة الاختبار</h1>
+
+          <input className="w-full border p-2 mb-3" placeholder="اسم الطالب"
+            value={name} onChange={e => setName(e.target.value)} />
+
+          <select className="w-full border p-2 mb-3"
+            value={section} onChange={e => setSection(e.target.value)}>
+            <option value="">اختر الشعبة</option>
+            <option>7A</option>
+            <option>7B</option>
+            <option>7C</option>
+          </select>
+
+          <button disabled={!name || !section}
+            onClick={() => setStarted(true)}
+            className="w-full bg-blue-600 text-white p-2 rounded disabled:bg-gray-400">
+            بدء
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (finished) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="bg-white p-8 rounded-2xl shadow text-center">
+          <h1 className="text-2xl font-bold mb-3">انتهى الاختبار</h1>
+          <p>الطالب: {name}</p>
+          <p>الشعبة: {section}</p>
+          <h2 className="text-3xl font-bold text-blue-600 mt-4">{score} / 200</h2>
+        </div>
+      </div>
+    );
+  }
+
+  const q = questions[current];
+
+  return (
+    <div className="min-h-screen flex items-center justify-center p-4">
+      <div className="bg-white p-6 rounded-2xl shadow w-full max-w-2xl text-right">
+        <div className="flex justify-between mb-4">
+          <span>السؤال {current + 1} / {questions.length}</span>
+          <span>الدرجة: {score}</span>
+        </div>
+
+        <h2 className="text-xl font-bold mb-4">{q.question}</h2>
+
+        <div className="grid gap-3">
+          {q.options.map((op, i) => (
+            <button key={i}
+              onClick={() => handleAnswer(i)}
+              className="border p-3 rounded hover:bg-blue-100">
+              {op}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<QuizApp />);
+
+</script>
+
+</body>
+</html>
